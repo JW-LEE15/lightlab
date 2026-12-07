@@ -12,7 +12,9 @@
 ## 1. 실행 방법
 
 ### 가장 쉬운 방법 (설치 필요 없음)
-`lightlab-standalone.html`을 더블클릭합니다. 크롬·엣지·파이어폭스 최신 버전에서 동작합니다.
+**▶ [바로 실행하기](https://jw-lee15.github.io/lightlab/lightlab-standalone.html)**: 링크를 한 번 누르면 브라우저에서 바로 실행됩니다 (GitHub Pages로 배포).
+
+또는 저장소를 내려받은 뒤 `lightlab-standalone.html`을 더블클릭해도 됩니다. 크롬·엣지·파이어폭스 최신 버전에서 동작합니다.
 
 ### 개발 환경
 Node.js 18 이상이 필요합니다.
