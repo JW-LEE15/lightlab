@@ -1,0 +1,17 @@
+{
+  "name": "lightlab",
+  "private": true,
+  "version": "1.0.0",
+  "description": "WebGL2 조명·재질 실험실 (컴퓨터 그래픽스 과제)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/build-standalone.mjs",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5"
+  }
+}
