@@ -100,7 +100,7 @@ npm run preview      # 빌드 결과(dist/)를 로컬 서버로 확인
 
 모든 파일 맨 위에 "이 파일이 하는 일" 주석이 있습니다.
 
-## 5. 그래픽스 개념 ↔ 코드 위치 (발표 준비용)
+## 5. 그래픽스 개념 ↔ 코드 위치 
 
 | 개념 | 핵심 식 / 아이디어 | 위치 |
 |---|---|---|
@@ -148,7 +148,7 @@ npm run preview      # 빌드 결과(dist/)를 로컬 서버로 확인
 | 성능 (DPR 제한) | `min(devicePixelRatio, 1.5)` | [main.ts:275](src/main.ts#L275) `resizeCanvas` |
 | GPU 이름 / 경고 | `WEBGL_debug_renderer_info`, SwiftShader·llvmpipe·Basic Render 검사 | [main.ts:287](src/main.ts#L287), [ui.ts:229](src/ui.ts#L229) |
 
-## 6. 설계상 선택과 의도적 단순화 (질문 대비)
+## 6. 설계상 선택과 의도적 단순화 
 
 - **셰이딩 모델 전환 방식**: 모델마다 셰이더 프로그램을 따로 만들지 않고, 프로그램 1개에서 `uShadingModel` uniform으로 분기합니다. 프레임 전체에서 값이 같은 uniform 분기라 GPU 비용이 거의 없고, 분할 비교 때 uniform 값만 바꿔 두 번 그리면 됩니다.
 - **PBR 입력값**: 별도 슬라이더 없이 고전 재질을 변환해 씁니다. albedo = k_d, F0 = k_s, 거칠기 α = √(2/(n+2)) (Blinn-Phong 지수 ↔ 미세면 거칠기 근사, Walter et al. 2007). 다른 모델과 밝기를 맞추려고 광원 세기를 π배로 정의하는 관례를 써서 1/π를 상쇄했습니다.
@@ -195,7 +195,7 @@ npm run preview      # 빌드 결과(dist/)를 로컬 서버로 확인
 
 > 개발 중 확인은 헤드리스 크롬의 **소프트웨어 렌더러(SwiftShader)**로만 했습니다. 이 환경에서는 CPU로 그리기 때문에 1280×760에서 약 15~45 FPS가 나왔고, 실제 GPU 성능과는 관계없습니다. 노트북의 실제 FPS는 위 방법으로 직접 측정해야 합니다.
 
-## 8. 발표 시연 순서 추천 (5분)
+## 8. 발표 시연 순서 (5분)
 
 새 기능 두 개를 넣으면서 텍스처·환경 매핑 구간을 조금 줄였습니다.
 
@@ -210,8 +210,8 @@ npm run preview      # 빌드 결과(dist/)를 로컬 서버로 확인
 | 4:05–4:30 | 환경 매핑 | 반사 → 굴절, IOR 1.0 → 2.4 | `environmentColor` (reflect, refract, Fresnel) |
 | 4:30–5:00 | 법선 행렬 · 마무리 | 비균등 스케일 켜기 → "법선 행렬 끄기" 토글 (법선 보기 모드로 비교), H 키로 화면 정리 | [math.ts](src/math.ts) `normalMatrix` 주석 (nᵀ·t = 0 증명) |
 
-준비 팁:
-- 시연 전에 `lightlab-standalone.html`을 열어 두고, 각 단계 설정을 미리 연습하세요.
+준비 :
+- 시연 전에 `lightlab-standalone.html`을 열어 두고, 각 단계 설정을 미리 연습.
 - 광원 드래그는 카메라를 조금 멀리(휠 한두 번) 두면 핸들이 모두 화면에 들어와 잡기 쉽습니다.
 - 실수했을 때는 새로 고침(F5)하면 기본값으로 돌아갑니다.
 
@@ -234,6 +234,6 @@ npm run preview      # 빌드 결과(dist/)를 로컬 서버로 확인
 
 ## 10. 라이선스
 
-- 이 프로젝트의 코드: MIT License (과제 제출 규정에 다른 요구가 있으면 그에 따르세요).
+- 이 프로젝트의 코드: MIT License .
 - 개발 의존성: Vite (MIT), TypeScript (Apache-2.0). 실행 파일(`lightlab-standalone.html`)에는 외부 라이브러리 코드가 들어 있지 않습니다.
 - 재질 표의 수치는 위 출처의 공개 데모에서 가져왔습니다.
